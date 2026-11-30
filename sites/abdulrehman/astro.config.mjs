@@ -2,8 +2,6 @@ import { defineConfig } from 'astro/config';
 import { resolve } from 'node:path';
 import { loadClient } from './core/client-config.mjs';
 
-if (process.env.VERCEL_ENV === 'production') throw new Error('Abdul Rehman site is not approved for production.');
-
 if (process.env.CLIENT && process.env.CLIENT !== 'abdulrehman') throw new Error('This application only builds abdulrehman.');
 process.env.CLIENT = 'abdulrehman';
 const client = loadClient('abdulrehman');

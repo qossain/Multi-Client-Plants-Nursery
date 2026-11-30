@@ -41,10 +41,10 @@
   "clientCount": 1500,
   "currencyPrefix": "",
   "priceLocale": "en-US",
-  "site": "https://abdulrehman.example.invalid",
+  "site": "https://abdul-rehman-nursery-farm.vercel.app",
   "theme": "legacy",
   "layout": "working-row-preview",
-  "allowPreviewProduction": false,
+  "allowPreviewProduction": true,
   "hero": "legacy",
   "productCard": "legacy",
   "sections": [
