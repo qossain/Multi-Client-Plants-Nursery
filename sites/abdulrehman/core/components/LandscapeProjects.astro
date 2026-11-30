@@ -1,0 +1,43 @@
+---
+const concepts = [
+  { title: 'A garden to come home to', description: 'A simple outdoor space becomes a welcoming green retreat.' },
+  { title: 'An entrance with presence', description: 'Planting brings warmth and structure to an everyday arrival.' },
+  { title: 'Room to grow above', description: 'A bare terrace becomes a peaceful place to unwind.' },
+  { title: 'A greener welcome', description: 'Layers of planting give a front garden a natural sense of place.' },
+  { title: 'A path through greenery', description: 'A quiet side passage becomes a garden worth walking through.' },
+];
+---
+<section class="landscape-projects" id="landscape-projects" aria-labelledby="landscape-projects-title">
+  <div class="landscape-projects-inner">
+    <header class="landscape-heading"><p>Landscape projects</p><h2 id="landscape-projects-title">See what a little green can do.</h2><span>Explore our landscape design concepts. Slide to compare.</span></header>
+    <div class="landscape-stack">
+      {concepts.map((concept, index) => {
+        const number = String(index + 1).padStart(2, '0');
+        return <article class="landscape-card" style={`--landscape-index:${index}`}>
+          <div class="landscape-compare" data-landscape-compare style="--reveal:50%">
+            <img class="landscape-after" src={`/landscapes/concept-${number}-after.webp`} alt={`Landscape design concept: ${concept.title}`} width="800" height="1000" loading="lazy" decoding="async" />
+            <div class="landscape-before"><img src={`/landscapes/concept-${number}-before.webp`} alt="" width="800" height="1000" loading="lazy" decoding="async" /></div>
+            <span class="landscape-label landscape-label-before" aria-hidden="true">Before</span><span class="landscape-label landscape-label-after" aria-hidden="true">After</span>
+            <span class="landscape-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span></span>
+            <input type="range" min="0" max="100" value="50" aria-label={`Compare before and after for ${concept.title}`} aria-valuetext="50 percent before" />
+          </div>
+          <div class="landscape-card-copy"><h3>{concept.title}</h3><p>{concept.description}</p></div>
+        </article>;
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .landscape-projects{overflow:clip;background:#edf3e9;color:#183b2b;padding:clamp(68px,8vw,110px) 20px}.landscape-projects-inner{max-width:900px;margin:auto}.landscape-heading{text-align:center;max-width:620px;margin:0 auto 48px}.landscape-heading p{margin:0 0 14px;color:#66835e;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.landscape-heading h2{margin:0 0 14px;font:600 clamp(32px,4vw,50px)/1.1 Georgia,serif;letter-spacing:-.03em}.landscape-heading>span{color:#5c6f5e;font-size:15px;line-height:1.5}.landscape-stack{display:grid;gap:clamp(48px,7vw,90px)}.landscape-card{position:sticky;top:calc(20px + var(--landscape-index) * 10px);z-index:calc(1 + var(--landscape-index));min-width:0;padding:16px;border:1px solid #e1e9df;border-radius:24px;background:#fff;box-shadow:0 16px 40px #1a382823}.landscape-compare{--reveal:50%;position:relative;width:100%;aspect-ratio:1.5;overflow:hidden;border-radius:16px;background:#dde6d9;touch-action:pan-y}.landscape-compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}.landscape-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--reveal)) 0 0);pointer-events:none}.landscape-divider{position:absolute;top:0;bottom:0;left:var(--reveal);width:2px;background:#fff;transform:translateX(-50%);pointer-events:none;box-shadow:0 0 6px #0005}.landscape-divider>span{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#1c4930;transform:translate(-50%,-50%);box-shadow:0 3px 15px #0003}.landscape-divider svg{width:23px;height:23px}.landscape-label{position:absolute;top:14px;padding:6px 10px;border-radius:999px;background:#142c20c7;color:#fff;font-size:11px;font-weight:700;pointer-events:none}.landscape-label-before{left:14px}.landscape-label-after{right:14px}.landscape-compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:.001;cursor:ew-resize;touch-action:pan-y}.landscape-compare:has(input:focus-visible){outline:3px solid #568f65;outline-offset:4px}.landscape-card-copy{text-align:center;padding:20px 10px 8px}.landscape-card-copy h3{margin:0 0 7px;font:600 clamp(24px,3vw,31px)/1.15 Georgia,serif}.landscape-card-copy p{margin:0;color:#617265;font-size:14px;line-height:1.5}@media(max-width:700px){.landscape-projects{padding:68px 16px 80px}.landscape-heading{margin-bottom:38px}.landscape-heading h2{font-size:clamp(31px,8vw,40px)}.landscape-stack{gap:55px}.landscape-card{top:calc(14px + var(--landscape-index) * 8px);padding:10px;border-radius:20px}.landscape-compare{aspect-ratio:4/5;border-radius:14px}.landscape-card-copy{padding:17px 8px 9px}.landscape-card-copy h3{font-size:23px}}
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-landscape-compare]').forEach((comparison) => {
+    const slider = comparison.querySelector<HTMLInputElement>('input[type="range"]');
+    if (!slider) return;
+    const update = () => { comparison.style.setProperty('--reveal', `${slider.value}%`); slider.setAttribute('aria-valuetext', `${slider.value} percent before`); };
+    slider.addEventListener('input', update);
+    update();
+  });
+</script>

@@ -1,3 +1,3 @@
 # Abdulrehman application
 
-Local starting scaffold only. The name is provisional; no contact details, content, images, design, or domain have been supplied. The page is noindex and production builds deliberately fail. Obtain approved details and design before building the site or enabling production. No Vercel project has been created.
+Local review application. The user supplied the business name, phone, email, hero video and a screenshot stating establishment in 1952. Plant listings and imagery are illustrative, not verified stock; customer reviews have not been supplied. Confirm services, claims, image rights, contact details and whether the phone supports WhatsApp before release. The site is noindex and production builds deliberately fail. No Vercel project has been created. Further design direction is expected from the user.

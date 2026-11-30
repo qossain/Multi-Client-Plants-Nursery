@@ -1,0 +1,56 @@
+---
+const services = [
+  { id: 'plants', title: 'Plant supply', image: '/journey-plants.webp', text: 'Explore plants and shaped specimens for homes, gardens and larger spaces.', action: 'Explore plants', href: '/plants/' },
+  { id: 'landscape', title: 'Landscape design', image: '/journey-house.webp', text: 'Discuss planting and landscaping ideas for your outdoor space.', action: 'Contact the nursery', href: '#visit' },
+  { id: 'care', title: 'Garden care', image: '/journey-gardener.webp', text: 'Talk to the nursery about looking after your plants and garden.', action: 'Contact the nursery', href: '#visit' },
+];
+---
+<section class="garden-services" id="services" aria-labelledby="garden-services-title">
+  <div class="garden-services-inner">
+    <header class="garden-services-heading"><h2 id="garden-services-title">Our services</h2><p>Three ways to bring your garden to life.</p></header>
+    <div class="garden-journey" data-garden-journey>
+      <div class="garden-sticky">
+        <div class="garden-map" aria-hidden="true">
+          <img class="garden-base" src="/journey-garden.webp" alt="" width="800" height="1200" loading="lazy" decoding="async" />
+          {services.map((service) => <div class={`garden-zone garden-zone-${service.id}`} data-garden-zone>
+            <div class="garden-zone-mask" data-garden-mask></div>
+            <div class="garden-zone-pop" data-garden-pop><img src={service.image} alt="" loading="lazy" decoding="async" /><span>{service.title}</span></div>
+          </div>)}
+        </div>
+      </div>
+    </div>
+    <div class="garden-services-list">
+      {services.map((service) => <article class={`service-card service-card-${service.id}`}><div class="service-card-image"><img src={service.image} alt="" loading="lazy" decoding="async" /></div><div class="service-card-copy"><h3>{service.title}</h3><p>{service.text}</p><a href={service.href}>{service.action}</a></div></article>)}
+    </div>
+  </div>
+</section>
+<style>
+  .garden-services{background:#edf3e9;color:#183b2b;padding:76px 16px 80px;overflow:clip}.garden-services-inner{max-width:1040px;margin:auto}.garden-services-heading{text-align:center;margin:0 auto 30px}.garden-services-heading h2{margin:0;font:600 clamp(34px,4vw,50px)/1.1 Georgia,serif;letter-spacing:-.03em}.garden-services-heading p{margin:12px 0 0;color:#526a58;font-size:15px;line-height:1.5}.garden-journey{position:relative;max-width:480px;margin:auto}.garden-sticky{position:relative}.garden-map{position:relative;isolation:isolate;border-radius:24px;background:#dfe9d8;box-shadow:0 12px 36px #173b2b1f}.garden-base{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:24px}.garden-zone{position:absolute;left:15%;width:70%;height:29%;pointer-events:none}.garden-zone-plants{top:2%}.garden-zone-landscape{top:35.5%}.garden-zone-care{top:68%}.garden-zone-mask{position:absolute;z-index:2;inset:3% 3%;border-radius:50%;background:radial-gradient(ellipse,rgba(20,40,20,.25) 0%,rgba(20,40,20,.13) 52%,transparent 73%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);mask-image:radial-gradient(ellipse,#000 48%,transparent 73%);-webkit-mask-image:radial-gradient(ellipse,#000 48%,transparent 73%);opacity:0}.garden-zone-pop{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;transform-origin:50% 70%}.garden-zone-pop img{display:block;max-width:100%;height:68%;object-fit:contain;filter:drop-shadow(0 16px 12px rgba(0,0,0,.42))}.garden-zone-pop span{position:relative;margin-top:-8%;padding:8px 13px;background:#fffdf3;color:#183b2b;border-radius:999px;box-shadow:0 3px 12px #11251940;font:700 clamp(12px,3.4vw,15px)/1.1 Arial,sans-serif;white-space:nowrap}.garden-services-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px;margin:36px auto 0}.garden-services-list article{min-width:0;background:transparent;border:0;border-radius:0;box-shadow:none;padding:12px;display:flex;flex-direction:column}.garden-services-list .service-card-plants{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}.service-card-image{height:160px;display:flex;align-items:center;justify-content:center;background:transparent;border-radius:0;margin-bottom:18px}.service-card-plants .service-card-image{height:200px;margin:0}.service-card-image img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 7px #173b2b30)}.garden-services-list article .service-card-image,.garden-services-list article .service-card-copy{padding:0}.service-card-copy{min-width:0}.garden-services-list .service-card-plants p{min-height:0}.garden-services-list h3{margin:0;color:#183b2b;font:600 23px/1.15 Georgia,serif}.garden-services-list p{color:#526a58;font-size:14px;line-height:1.55;min-height:4.5em}.garden-services-list a{display:inline-block;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;color:#173d2a;font-size:14px;font-weight:700;text-decoration:none}.garden-services-list .service-card:not(.service-card-plants) .service-card-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start}.garden-services-list .service-card:not(.service-card-plants) h3{min-height:2.3em}.garden-services-list .service-card:not(.service-card-plants) p{flex:1}.garden-services-list article .service-card-copy a{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:8px 12px;border-radius:999px;background:#173d2a;color:#fff;font-size:12px;line-height:1.2;text-align:center}.garden-services-list article .service-card-copy a:hover{background:#315f3a}.garden-services-list a:focus-visible{outline:2px solid #315f3a;outline-offset:4px}@media (prefers-reduced-motion:no-preference){.garden-journey.is-animated{height:calc(100svh + min(72svh, 720px))}.is-animated .garden-sticky{position:sticky;top:16px;}.is-animated .garden-map{max-height:72vh;max-width:48vh;margin:auto}.is-animated .garden-base{max-height:72vh}.is-animated .garden-zone-mask{opacity:1}}@media(max-width:700px){.garden-services{padding:64px 16px 24px}.garden-services-heading{margin-bottom:26px}.garden-map,.garden-base{border-radius:20px}.garden-services-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}.garden-services-list article{padding:6px}.garden-services-list .service-card-plants{gap:12px}.service-card-image{height:150px;margin-bottom:2px}.service-card-plants .service-card-image{height:170px}.garden-services-list h3{font-size:clamp(17px,4.6vw,21px)}.garden-services-list p{min-height:0;margin:8px 0 12px;font-size:13px;line-height:1.45}.garden-services-list a{font-size:12px;line-height:1.4}}
+</style>
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+  const journey = document.querySelector<HTMLElement>('[data-garden-journey]');
+  if (journey) {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      journey.classList.add('is-animated');
+      const zones = gsap.utils.toArray<HTMLElement>('[data-garden-zone]', journey);
+      const masks = zones.map(zone => zone.querySelector<HTMLElement>('[data-garden-mask]'));
+      const pops = zones.map(zone => zone.querySelector<HTMLElement>('[data-garden-pop]'));
+      const timeline = gsap.timeline({ scrollTrigger: { trigger: journey, start: 'top top', end: 'bottom bottom', scrub: 0.7, invalidateOnRefresh: true } });
+      pops.forEach((pop, i) => { if (pop) gsap.set(pop, { scale: i === 0 ? 1.04 : .76, y: i === 0 ? -4 : 12, opacity: i === 0 ? 1 : 0 }); });
+      if (masks[0]) gsap.set(masks[0], { opacity: 0 });
+      for (let i = 1; i < zones.length; i++) {
+        const start = (i - 1) * 1;
+        timeline.to(pops[i - 1], { scale: .76, y: 12, opacity: 0, duration: 1, ease: 'sine.inOut' }, start)
+          .to(masks[i - 1], { opacity: 1, duration: 1, ease: 'sine.inOut' }, start)
+          .to(pops[i], { scale: 1.04, y: -4, opacity: 1, duration: 1, ease: 'sine.inOut' }, start)
+          .to(masks[i], { opacity: 0, duration: 1, ease: 'sine.inOut' }, start);
+      }
+      return () => { journey.classList.remove('is-animated'); };
+    });
+  }
+</script>
+

@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Plant supply",
+    "description": "Explore plants and seedlings for your space.",
+    "image": "/service-images/plant-supply.webp",
+    "link": "/plants/",
+    "action": "Explore plants"
+  },
+  {
+    "title": "Horticulture",
+    "description": "Talk to the nursery about plants and growing.",
+    "image": "/service-images/garden.webp",
+    "link": "/#visit",
+    "action": "Contact us"
+  },
+  {
+    "title": "Landscaping",
+    "description": "Discuss planting and landscaping for your outdoor space.",
+    "image": "/service-images/landscape.webp",
+    "link": "/#visit",
+    "action": "Contact us"
+  }
+]
