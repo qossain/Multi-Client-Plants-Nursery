@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Plant supply",
+    "description": "Explore plants, trees and shaped specimens for your space.",
+    "image": "/numberdar-feature-2.webp",
+    "link": "/plants/",
+    "action": "Explore plants"
+  },
+  {
+    "title": "Landscape projects",
+    "description": "Discuss plants and landscaping ideas for gardens and larger spaces.",
+    "image": "/numberdar-feature-4.webp",
+    "link": "https://www.instagram.com/numberdar_nursery21/",
+    "action": "Discuss your project"
+  },
+  {
+    "title": "Garden design",
+    "description": "Talk to the nursery about planting ideas for your garden.",
+    "image": "/numberdar-feature-4.webp",
+    "link": "https://www.instagram.com/numberdar_nursery21/",
+    "action": "Discuss your garden"
+  },
+  {
+    "title": "Topiary art",
+    "description": "Discover shaped plants for entrances, gardens and landscapes.",
+    "image": "/numberdar-feature-1.webp",
+    "link": "/#trending",
+    "action": "Explore plants"
+  },
+  {
+    "title": "Garden care",
+    "description": "Ask the nursery about care for your plants and outdoor spaces.",
+    "image": "/numberdar-feature-3.webp",
+    "link": "https://www.instagram.com/numberdar_nursery21/",
+    "action": "Ask about care"
+  }
+]

@@ -1,0 +1,60 @@
+---
+const features = [
+  { title: 'Growing with care', description: 'A shared love of plants and horticulture.', detail: 'Plants and horticulture', image: '/numberdar-feature-1.webp', alt: 'Aerial view of a green garden' },
+  { title: 'Find your green', description: 'Plants for homes, gardens and more.', detail: 'Plants and seedlings', image: '/numberdar-feature-2.webp', alt: 'Plants arranged in a nursery' },
+  { title: 'Bring spaces to life', description: 'Explore ideas for a greener landscape.', detail: 'Landscaping', image: '/numberdar-feature-4.webp', alt: 'A landscaped garden with trees and planting' },
+  { title: 'Let’s grow together', description: 'Talk to us about the plants you need.', detail: 'Talk to our nursery', image: '/numberdar-feature-3.webp', alt: 'Green plants in a garden setting' },
+];
+---
+<section class="arn-why" id="why-choose-us" aria-labelledby="arn-why-heading">
+  <div class="arn-why-inner">
+    <header class="arn-why-header">
+      <p class="arn-why-badge">Why choose us</p>
+      <h2 id="arn-why-heading">A little more green.<br /><em>A lot more life.</em></h2>
+      <p>Plants, experience and a shared love of growing.</p>
+    </header>
+    <div class="arn-why-rows">
+      {features.map((feature, index) => (
+        <article class="arn-why-row" style={`--stack-index:${index}`} data-showcase-row>
+          <div class="arn-why-image" data-showcase-image><img src={feature.image} alt={feature.alt} width="800" height="700" loading="lazy" decoding="async" /></div>
+          <div class="arn-why-copy" data-showcase-copy>
+            <h3>{feature.title}</h3>
+            <p>{feature.description}</p>
+            <span class="arn-why-detail"><span aria-hidden="true">✓</span> {feature.detail}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .arn-why{overflow:hidden;background:#f6f7f1;color:#193a29;padding:clamp(72px,9vw,120px) 22px}.arn-why-inner{max-width:1160px;margin:auto}.arn-why-header{text-align:center;max-width:700px;margin:0 auto clamp(58px,7vw,90px)}.arn-why-badge{display:inline-block;margin:0 0 20px;padding:8px 15px;border-radius:999px;background:#e7eee1;color:#466e45;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.arn-why-header h2{margin:0;font:600 clamp(36px,4.5vw,58px)/1.08 Georgia,serif;letter-spacing:-.035em}.arn-why-header h2 em{font-style:normal;color:#718d56}.arn-why-header>p:last-child{margin:20px auto 0;color:#596a5c;font-size:16px;line-height:1.6}.arn-why-rows{display:grid;gap:clamp(70px,8vw,120px)}.arn-why-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(40px,6vw,80px)}.arn-why-image{overflow:hidden;border-radius:24px;background:#e4ebdf;box-shadow:0 12px 32px rgba(31,63,40,.1);aspect-ratio:1.2}.arn-why-image img{display:block;width:100%;height:100%;object-fit:cover}.arn-why-copy{max-width:460px}.arn-why-number{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#e3eddb;color:#557746;font-size:13px;font-weight:700}.arn-why-copy h3{margin:22px 0 16px;font:600 clamp(28px,3vw,40px)/1.14 Georgia,serif;letter-spacing:-.025em}.arn-why-copy p{margin:0;color:#56675a;font-size:16px;line-height:1.75}.arn-why-detail{display:inline-flex;align-items:center;gap:9px;margin-top:24px;color:#3e6643;font-size:14px;font-weight:700}.arn-why-detail span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e0ebda;font-size:12px}@media(max-width:700px){.arn-why{padding:70px 20px 80px}.arn-why-header{margin-bottom:48px}.arn-why-header>p:last-child{font-size:15px}.arn-why-rows{gap:58px}.arn-why-row{grid-template-columns:1fr;gap:24px}.arn-why-image{aspect-ratio:1.2;border-radius:20px}.arn-why-copy h3{margin:16px 0 12px;font-size:29px}.arn-why-copy p{font-size:15px;line-height:1.65}.arn-why-detail{margin-top:18px}}
+</style>
+<style>
+  .arn-why{overflow-x:hidden}.arn-why-image{aspect-ratio:3/4}.arn-why-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  @media(max-width:700px){.arn-why{padding-inline:16px}.arn-why-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.arn-why-image{aspect-ratio:3/4;border-radius:16px}.arn-why-copy{min-width:0}.arn-why-number{width:32px;height:32px;font-size:11px}.arn-why-copy h3{margin:11px 0 8px;font-size:clamp(19px,5vw,24px);line-height:1.12}.arn-why-copy p{font-size:13px;line-height:1.4}.arn-why-detail{display:none}.arn-why-rows{gap:38px}}
+  @media(max-width:700px){.arn-why-row{grid-template-columns:1fr;gap:20px}.arn-why-image{aspect-ratio:4/3}.arn-why-copy h3{font-size:26px;margin:0 0 8px}.arn-why-copy p{font-size:15px;line-height:1.5}.arn-why-rows{gap:48px}}
+  .arn-why{overflow:clip;background:#173c2c}.arn-why-header h2{color:#fffdf5}.arn-why-header h2 em{color:#b9d7a6}.arn-why-header>p:last-child{color:#d1dfd2}.arn-why-badge{background:#ffffff1c;color:#e2efdd}.arn-why-rows{gap:clamp(55px,8vw,100px)}.arn-why-row{position:sticky;top:calc(24px + var(--stack-index) * 12px);z-index:calc(1 + var(--stack-index));align-self:start;padding:clamp(18px,2.5vw,30px);border:1px solid #e1e9dd;border-radius:26px;background:#fff;box-shadow:0 14px 40px rgba(5,22,13,.25)}.arn-why-image{aspect-ratio:4/3}@media(max-width:700px){.arn-why-rows{gap:50px}.arn-why-row{top:calc(16px + var(--stack-index) * 10px);padding:14px 14px 22px;border-radius:22px}.arn-why-image{aspect-ratio:4/3}}
+  .arn-why{background:#e5eee0}.arn-why-header h2{color:#193a29}.arn-why-header h2 em{color:#628352}.arn-why-header>p:last-child{color:#526758}.arn-why-badge{background:#d2e3cb;color:#365b3c}.arn-why-copy{text-align:center;justify-self:center}.arn-why-row{box-shadow:0 14px 40px rgba(25,58,41,.12)}
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { CustomEase } from 'gsap/CustomEase';
+
+  gsap.registerPlugin(ScrollTrigger, CustomEase);
+  CustomEase.create('nurseryReveal', '0.22, 1, 0.36, 1');
+  const motion = gsap.matchMedia();
+  motion.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.utils.toArray<HTMLElement>('[data-showcase-row]').forEach((row) => {
+      const image = row.querySelector<HTMLElement>('[data-showcase-image]');
+      const copy = row.querySelector<HTMLElement>('[data-showcase-copy]');
+      if (!image || !copy) return;
+      const timeline = gsap.timeline({ scrollTrigger: { trigger: row, start: () => `top bottom-=${Math.min(row.offsetHeight * 0.25, window.innerHeight * 0.8)}`, once: true, invalidateOnRefresh: true } });
+      timeline.fromTo(image, { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'nurseryReveal' }, 0)
+        .fromTo(copy, { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'nurseryReveal' }, 0);
+    });
+  });
+</script>

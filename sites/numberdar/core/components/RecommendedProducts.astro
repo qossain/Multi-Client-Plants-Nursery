@@ -1,0 +1,71 @@
+---
+import { categories, plants } from '../../src/data/catalog';
+import { responsiveImage } from '../image';
+
+// Other sellers' listed cash-on-delivery prices are design references, not this nursery's prices.
+const marketSelections = [
+  { name: 'Ficus Bonsai', category: 'Bonsai', image: '/trending/premium-ficus.webp', href: '/plants/bonsai/', price: 22500 },
+  { name: 'Ficus Cage Shape', category: 'Shaped plants', image: '/trending/ficus-cage.webp', href: '/plants/bonsai/', price: 50250 },
+  { name: 'Imported Thai Lemon Bonsai', category: 'Bonsai', image: '/trending/thai-lemon.webp', href: '/plants/bonsai/', price: 101400 },
+  { name: 'Dioon merolae', category: 'Specimen plants', image: '/trending/dioon-merolae.webp', href: '/plants/palms/', price: 90000 },
+  { name: 'Juniper Bonsai', category: 'Bonsai', image: '/trending/bonsai-02-juniper-bonsai.webp', href: '/plants/bonsai/', price: 7500 },
+];
+const referencePrices: Record<string, number> = {
+  'indoor-monstera-deliciosa': 4650, 'indoor-monstera-adansonii': 3978,
+  'outdoor-bougainvillea': 4500, 'outdoor-ficus-nitida': 800,
+  'fruit-anwar-ratol-mango': 1900, 'fruit-chaunsa-mango': 1900,
+  'bonsai-ficus-retusa-bonsai': 1450, 'bonsai-ficus-microcarpa-bonsai': 5050,
+  'cactus-golden-barrel-cactus': 9500, 'cactus-ladyfinger-cactus': 800,
+  'flowering-red-rose': 2400,
+};
+const additionalSelections = categories.flatMap((category) => plants.filter((plant) => plant.category === category.slug).slice(0, 2)).slice(0, 11).map((plant) => ({ name: plant.name, category: categories.find((category) => category.slug === plant.category)?.title ?? 'Plants', image: responsiveImage(plant.image), href: `/plant/${plant.slug}/`, price: referencePrices[plant.slug] ?? null }));
+const selected = [...marketSelections, ...additionalSelections];
+---
+<section class="recommendations" aria-labelledby="recommendations-title">
+  <div class="recommendations-inner">
+    <div class="recommendations-header"><h2 id="recommendations-title">Recommended for you</h2><div class="recommendations-controls" aria-label="Browse recommended plants"><button type="button" data-recommendations-prev aria-label="Previous plants" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button type="button" data-recommendations-next aria-label="Next plants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
+    <div class="recommendations-track" tabindex="0" role="region" aria-label="Recommended plants, scroll to see more" data-recommendations-track>
+      {selected.map((plant) => (
+        <article class="recommended-card">
+          <a class="recommended-product" href={plant.href}>
+            <span class="recommended-image"><img src={plant.image} alt="" width="600" height="750" loading="lazy" decoding="async" /></span>
+            <span class="recommended-category">{plant.category}</span>
+            <strong>{plant.name}</strong>
+          </a>
+          <div class="recommended-bottom">
+            <span class="recommended-price">{plant.price ? `Est. Rs ${plant.price.toLocaleString('en-PK')}` : 'Ask for price'}</span>
+            <button type="button" data-cart-add data-cart-item={JSON.stringify({id:`featured:${plant.name}`,name:plant.name,image:plant.image,href:plant.href,detail:"",price:plant.price ?? null,maxPrice:null,estimated:!!plant.price,quantity:1})} aria-label={`Add ${plant.name} to cart`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2 10h10l2-7H6"/><circle cx="9" cy="19" r="1"/><circle cx="17" cy="19" r="1"/></svg></button>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .recommendations{background:#fff;color:#202821;padding:clamp(48px,6vw,82px) 20px}.recommendations-inner{max-width:1280px;margin:auto}.recommendations h2{margin:0 0 24px;font:600 clamp(26px,2.8vw,38px)/1.1 Georgia,serif}.recommendations-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 64px)/5);gap:16px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;padding:2px 1px 10px;scrollbar-width:none;-ms-overflow-style:none}.recommendations-track::-webkit-scrollbar{display:none}.recommended-card{min-width:0;display:flex;flex-direction:column;text-align:left;background:#fff;border:1px solid #e4e9e3;border-radius:16px;padding:12px;scroll-snap-align:start}.recommended-product{display:flex;flex:1;min-width:0;flex-direction:column;color:inherit;text-decoration:none}.recommended-image{display:block;overflow:hidden;aspect-ratio:1/1.08;background:#f7f8f5;border-radius:11px;margin-bottom:16px}.recommended-image img{display:block;width:100%;height:100%;object-fit:cover}.recommended-category{color:#7b897d;font-size:12px;line-height:1.3;margin-bottom:3px}.recommended-product strong{font-size:14px;line-height:1.3;overflow-wrap:anywhere}.recommended-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:14px}.recommended-price{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border-radius:999px;background:#f2f4f1;font-size:12px;font-weight:700;white-space:nowrap}.recommended-card button{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:#173e2a;color:#fff;font-size:22px;line-height:1;cursor:pointer}.recommended-reference{margin-top:7px;color:#6f7c70;font-size:10px;line-height:1.2}.recommended-product:focus-visible,.recommendations-track:focus-visible{outline:3px solid #3d7a4f;outline-offset:3px}@media(max-width:900px){.recommendations-track{grid-auto-columns:calc((100% - 32px)/3)}}@media(max-width:600px){.recommendations{padding-inline:16px}.recommendations-track{grid-auto-columns:calc((100% - 12px)/2);gap:12px}.recommended-card{padding:10px}.recommended-product strong{font-size:13px}.recommended-price{font-size:11px;padding-inline:8px}.recommended-card button{width:32px;height:32px}}
+</style>
+<style>
+  .recommendations-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.recommendations-header h2{margin:0}.recommendations-controls{display:flex;gap:8px;flex:none}.recommendations-controls button{display:grid;place-items:center;width:34px;height:34px;border:1px solid #dbe4d9;border-radius:50%;background:#fff;color:#234632;cursor:pointer}.recommendations-controls button:disabled{opacity:.35;cursor:default}.recommendations-controls svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.recommendations-track{scroll-snap-type:x mandatory}.recommended-product{flex:1}.recommended-image{margin-bottom:11px}.recommended-product strong{min-height:2.6em}.recommended-bottom{margin-top:10px;padding:3px 3px 3px 10px;border-radius:999px;background:#f1f4f0}.recommended-price{min-height:30px;padding:0;background:transparent}.recommended-card button{width:32px;height:32px}.recommended-card button svg{width:17px;height:17px}@media(max-width:600px){.recommendations-header h2{font-size:clamp(22px,6vw,26px)}.recommendations-controls button{width:30px;height:30px}.recommendations-track{grid-auto-columns:calc((100% - 12px)/2)}.recommended-price{font-size:clamp(9px,2.7vw,11px)}}
+</style>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-recommendations-track]');
+  const previous = document.querySelector<HTMLButtonElement>('[data-recommendations-prev]');
+  const next = document.querySelector<HTMLButtonElement>('[data-recommendations-next]');
+  if (track && previous && next) {
+    const update = () => { previous.disabled = track.scrollLeft <= 1; next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1; };
+    const move = (direction: number) => {
+      const card = track.querySelector<HTMLElement>('.recommended-card');
+      if (!card) return;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const amount = card.getBoundingClientRect().width + gap;
+      track.scrollBy({ left: direction * amount, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>
