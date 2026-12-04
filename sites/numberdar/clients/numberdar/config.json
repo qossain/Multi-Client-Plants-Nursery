@@ -41,10 +41,10 @@
   "clientCount": 1200,
   "currencyPrefix": "",
   "priceLocale": "en-US",
-  "site": "https://numberdar.example.invalid",
+  "site": "https://numberdar-nursery-farm.vercel.app",
   "theme": "legacy",
   "layout": "working-row-preview",
-  "allowPreviewProduction": false,
+  "allowPreviewProduction": true,
   "hero": "legacy",
   "productCard": "legacy",
   "sections": [
